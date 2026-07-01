@@ -1,0 +1,3 @@
+# Freeze the Action vector ordering and bounds
+
+The Policy output is a deployment contract between training, ONNX export, and the ROS 2 inference node, so the six-dimensional Action vector must have one canonical ordering and physical bound set. We freeze the layout as `left_hip_position_target` (0), `left_knee_position_target` (1), `left_wheel_velocity_target` (2), `right_hip_position_target` (3), `right_knee_position_target` (4), and `right_wheel_velocity_target` (5). Hip and knee position targets are bounded to `[-1.5708, 1.5708] rad`; wheel velocity targets are bounded to `[-50.0, 50.0] rad/s`, matching the URDF joint limits.

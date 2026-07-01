@@ -1,0 +1,42 @@
+[build-system]
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[project]
+name = "pawy"
+version = "0.1.0"
+description = "RL training pipeline for AI policy exported using ONNX"
+authors = [{ name = "Davide D'Ottavio" }]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "gymnasium[mujoco]>=0.29",
+    "stable-baselines3>=2.0",
+    "torch>=2.8",          # CPU from PyPI; for GPU see README
+    "onnx>=1.16",
+    "onnxscript>=0.5",
+    "onnxruntime>=1.18",
+    "tensorboard>=2.17",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+train = "pawy.cli:main"
+
+[tool.poetry]
+packages = [{ include = "pawy" }]
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.0"
+ruff = ">=0.5"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

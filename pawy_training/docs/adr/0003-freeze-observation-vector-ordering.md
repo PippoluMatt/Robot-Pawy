@@ -1,0 +1,3 @@
+# Freeze the Observation vector ordering
+
+The ONNX Model is a deployment contract between training and the ROS 2 inference node, so the raw 33-dimensional Observation vector must have one canonical ordering. We freeze the layout as IMU orientation quaternion `xyzw` (0-3), IMU angular velocity `xyz` (4-6), IMU linear acceleration `xyz` (7-9), Velocity Command `vx,wz` (10-11), projected gravity `xyz` (12-14), joint positions (15-20), joint velocities (21-26), and previous Action (27-32). Joint-ordered blocks use `left_hip`, `left_knee`, `left_wheel`, `right_hip`, `right_knee`, `right_wheel`, matching the xacro leg declaration and keeping positions, velocities, and previous Action aligned.

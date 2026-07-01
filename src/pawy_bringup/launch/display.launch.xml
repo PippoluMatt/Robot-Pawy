@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<launch>
+
+    <!-- ===== Variables ===== -->
+
+    <!-- Path to the main xacro file, installed under share/pawy_description/urdf/ -->
+    <let name="urdf_path" value="$(find-pkg-share pawy_description)/urdf/main.urdf.xacro" />
+
+    <!-- Path to the RViz config file, installed under share/pawy_description/rviz/ -->
+    <let name="rviz_config" value="$(find-pkg-share pawy_description)/rviz/display.rviz" />
+
+    <!-- ===== Nodes ===== -->
+
+    <!--
+        Robot State Publisher
+        Processes the xacro file into a URDF and publishes it on the
+        /robot_description topic, then broadcasts the TF tree.
+    -->
+    <node pkg="robot_state_publisher" exec="robot_state_publisher" output="screen">
+        <param name="robot_description" value="$(command 'xacro $(var urdf_path)')" />
+    </node>
+
+    <include file="$(find-pkg-share ros_gz_sim)/launch/gz_sim.launch.py" >
+        <arg name="gz_args" value="empty.sdf -r" />
+    </include>
+
+    <node pkg="ros_gz_sim" exec="create" args="-topic robot_description" />
+
+    <!--
+        Joint State Publisher GUI
+        Provides a GUI with sliders to manually set joint positions.
+        It reads the robot description from the /robot_description topic
+        (Transient Local QoS) and publishes /joint_states.
+    -->
+    <!-- <node pkg="joint_state_publisher_gui" exec="joint_state_publisher_gui" output="screen" /> -->
+
+    <!--
+        RViz2
+        Visualizes the robot model, TF frames, and more using the
+        display.rviz configuration.
+    -->
+    <node pkg="rviz2" exec="rviz2" args="-d $(var rviz_config)" output="screen" />
+
+</launch>

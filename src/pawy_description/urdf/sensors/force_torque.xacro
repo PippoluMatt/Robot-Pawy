@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+<robot name="pawy" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!--
+        Force-Torque Sensor Macro
+        ==========================
+        Adds a Gazebo Sim force-torque sensor to a joint.  This is a virtual
+        sensor (no physical link) that measures the wrench at the joint,
+        publishing on the given topic when simulated.
+    -->
+    <xacro:macro name="force_torque_sensor" params="joint_name topic">
+        <gazebo reference="${joint_name}">
+            <sensor name="${joint_name}_force_torque" type="force_torque">
+                <always_on>1</always_on>
+                <update_rate>100</update_rate>
+                <topic>${topic}</topic>
+                <force_torque>
+                    <frame>sensor</frame>
+                    <measure_direction>parent_to_child</measure_direction>
+                </force_torque>
+            </sensor>
+        </gazebo>
+    </xacro:macro>
+
+</robot>

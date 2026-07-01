@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<robot name="pawy" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="$(find pawy_description)/urdf/materials.xacro" />
+    <xacro:include filename="$(find pawy_description)/urdf/macros.xacro" />
+    <xacro:include filename="$(find pawy_description)/urdf/sensors/imu.xacro" />
+    <!-- <xacro:include filename="$(find pawy_description)/urdf/sensors/lidar.xacro" />
+    <xacro:include filename="$(find pawy_description)/urdf/sensors/force_torque.xacro" /> -->
+    <xacro:include filename="$(find pawy_description)/urdf/pawy.xacro" />
+    <xacro:include filename="$(find pawy_description)/urdf/bipedal_wheeled.ros2_control.xacro" />   
+    <xacro:include filename="$(find pawy_description)/urdf/pawy_gazebo.xacro" />
+
+</robot>

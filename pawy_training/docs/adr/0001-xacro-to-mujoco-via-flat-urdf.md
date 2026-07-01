@@ -1,0 +1,3 @@
+# Pre-process xacro to flat URDF for MuJoCo
+
+The robot description lives in xacro files that MuJoCo cannot load directly. We pre-process xacro to a flat URDF at build time using the ROS `xacro` CLI, then load the resulting URDF in MuJoCo. This keeps a single source of truth (the xacro files in `pawy_description`) and avoids maintaining a duplicate MJCF. The trade-off is that the training pipeline has a build-time dependency on ROS xacro tooling, even though it has no runtime ROS dependencies.

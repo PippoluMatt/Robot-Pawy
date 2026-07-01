@@ -1,0 +1,8 @@
+# Ros
+**/build/
+**/install/
+**/log
+**/.vscode
+**/.venv
+**/.agents/
+**/.codex

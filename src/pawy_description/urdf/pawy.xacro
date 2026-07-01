@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<robot name="pawy" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Base Footprint (ground projection) -->
+    <link name="base_footprint"/>
+
+    <!-- Base Link (robot body) -->
+    <link name="base_link">
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="10.0"/>
+            <inertia ixx="0.2833" iyy="0.3750" izz="0.5083" ixy="0" ixz="0" iyz="0"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.60 0.50 0.30"/>
+            </geometry>
+            <material name="body_color"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.60 0.50 0.30"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="base_footprint_joint" type="fixed">
+        <origin xyz="0 0 0.6264" rpy="0 0 0"/>
+        <parent link="base_footprint"/>
+        <child link="base_link"/>
+    </joint>
+
+    <!-- Legs -->
+    <xacro:leg prefix="left" y_ref="0.25"/>
+    <xacro:leg prefix="right" y_ref="-0.25"/>
+
+    <!-- Sensors -->
+    <!-- IMU at the center of the body box -->
+    <xacro:imu_sensor parent="base_link">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:imu_sensor>
+
+    <!-- Lidar on top of the body box
+    <xacro:lidar_sensor parent="base_link">
+        <origin xyz="0 0 0.15" rpy="0 0 0"/>
+    </xacro:lidar_sensor> -->
+
+</robot>

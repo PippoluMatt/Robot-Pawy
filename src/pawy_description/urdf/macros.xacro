@@ -1,0 +1,98 @@
+<?xml version="1.0" ?>
+<robot name="pawy" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:macro name="leg" params="prefix y_ref">
+
+        <!-- Hip Link -->
+        <link name="${prefix}_hip_link">
+            <inertial>
+                <origin xyz="0 0 -0.10" rpy="0 0 0"/>
+                <mass value="0.6"/>
+                <inertia ixx="0.00208" iyy="0.00208" izz="0.00016" ixy="0" ixz="0" iyz="0"/>
+            </inertial>
+            <visual>
+                <origin xyz="0 0 -0.10" rpy="0 0 0"/>
+                <geometry>
+                    <box size="0.04 0.04 0.20"/>
+                </geometry>
+                <material name="leg_color"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 -0.10" rpy="0 0 0"/>
+                <geometry>
+                    <box size="0.04 0.04 0.20"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="${prefix}_hip_joint" type="revolute">
+            <origin xyz="0.10 ${y_ref} -0.15" rpy="0 -0.5236 0"/>
+            <parent link="base_link"/>
+            <child link="${prefix}_hip_link"/>
+            <axis xyz="0 1 0"/>
+            <limit lower="-1.5708" upper="1.5708" effort="70" velocity="5.0"/>
+        </joint>
+
+        <!-- Knee Link -->
+        <link name="${prefix}_knee_link">
+            <inertial>
+                <origin xyz="0 0 -0.10" rpy="0 0 0"/>
+                <mass value="0.6"/>
+                <inertia ixx="0.00208" iyy="0.00208" izz="0.00016" ixy="0" ixz="0" iyz="0"/>
+            </inertial>
+            <visual>
+                <origin xyz="0 0 -0.10" rpy="0 0 0"/>
+                <geometry>
+                    <box size="0.04 0.04 0.20"/>
+                </geometry>
+                <material name="leg_color"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 -0.10" rpy="0 0 0"/>
+                <geometry>
+                    <box size="0.04 0.04 0.20"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="${prefix}_knee_joint" type="revolute">
+            <origin xyz="0 0 -0.20" rpy="0 1.0472 0"/>
+            <parent link="${prefix}_hip_link"/>
+            <child link="${prefix}_knee_link"/>
+            <axis xyz="0 1 0"/>
+            <limit lower="-1.5708" upper="1.5708" effort="70" velocity="5.0"/>
+        </joint>
+
+        <!-- Wheel Link -->
+        <link name="${prefix}_wheel_link">
+            <inertial>
+                <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+                <mass value="2.0"/>
+                <inertia ixx="0.0086" iyy="0.0086" izz="0.0169" ixy="0" ixz="0" iyz="0"/>
+            </inertial>
+            <visual>
+                <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+                <geometry>
+                    <cylinder radius="0.13" length="0.03"/>
+                </geometry>
+                <material name="wheel_color"/>
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+                <geometry>
+                    <cylinder radius="0.13" length="0.03"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="${prefix}_wheel_joint" type="continuous">
+            <origin xyz="0 0 -0.20" rpy="0 0 0"/>
+            <parent link="${prefix}_knee_link"/>
+            <child link="${prefix}_wheel_link"/>
+            <axis xyz="0 1 0"/>
+            <limit effort="20" velocity="50.0"/>
+        </joint>
+
+    </xacro:macro>
+
+</robot>

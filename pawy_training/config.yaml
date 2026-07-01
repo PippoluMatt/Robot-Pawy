@@ -1,0 +1,44 @@
+model:
+  xacro_path: /home/davide/pawy_ws/src/pawy_description/urdf/main.urdf.xacro
+  description_root: /home/davide/pawy_ws/src/pawy_description
+  output_path: build/runs/pawy_real_10m/pawy_mujoco.xml
+
+env:
+  max_episode_seconds: 12.0
+  control_dt: 0.02
+  frame_skip: 10
+  sigma_vx: 0.33
+  sigma_wz: 0.75
+  wheel_radius: 0.13
+  track_width: 0.5
+  randomize_initial_conditions: true
+  randomize_domain: true
+  actuator_delay_frames_min: 0
+  actuator_delay_frames_max: 2
+  gyro_noise_std: 0.005
+  encoder_noise_std: 0.001
+
+training:
+  total_timesteps: 10000000
+  seed: 1
+  log_dir: build/runs/pawy_real_10m/tensorboard
+  save_path: build/runs/pawy_real_10m/pawy_ppo.zip
+  normalize_observations: true
+  normalize_rewards: false
+
+ppo:
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 256
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  target_kl: null
+  num_envs: 8
+
+export:
+  opset_version: 17

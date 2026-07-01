@@ -1,0 +1,3 @@
+# Bake observation normalization into the ONNX graph
+
+The policy uses SB3's VecNormalize to normalize observations with running mean/std statistics. We fuse the normalization layer into the ONNX export so the deployed model accepts raw observations directly. The alternative — exporting normalization statistics separately and replicating the logic in the ROS 2 node — was rejected because it creates two files to keep in sync and requires the deployment node to exactly match SB3's clipping logic. The trade-off is that the ONNX export requires custom code beyond SB3's built-in save, and the normalization statistics are frozen at export time (no online adaptation on the real robot).
